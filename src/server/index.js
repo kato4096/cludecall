@@ -19,7 +19,13 @@ app.use("/api/register-appointment", bookingRouter);
 
 // ヘルスチェック
 app.get("/health", (req, res) => {
-    res.json({ status: "ok", clinic: config.clinicName });
+    res.json({
+        status: "ok",
+        clinic: config.clinicName,
+        appointmentExecutionPolicy: config.appointmentExecutionPolicy,
+        appointmentTestMinLeadDays: config.appointmentTestMinLeadDays,
+        appointmentTestPatientPatterns: config.appointmentTestPatientPatterns,
+    });
 });
 
 // グローバルエラーハンドラー
